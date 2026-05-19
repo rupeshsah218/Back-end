@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+    <h1>Todo List</h1>
+    <div id="todos"></div>
+
+    <script>
+        fetch("https://jsonplaceholder.typicode.com/todos")
+            .then((res) => res.json())
+            .then((todos) => {
+                const container = document.getElementById("todos");
+
+                todos.forEach((item) => {
+                    const todoDiv = document.createElement("div");
+                    todoDiv.classList = "todo";
+
+                    todoDiv.innerHTML = `
+                        <h3>${item.title}</h3>
+                        <p class="${item.completed ? 'done' : 'not-done'}">
+                            ${item.completed 
+                                ? 'Completed <i class="fa-regular fa-circle-check"></i>' 
+                                : 'Not Completed <i class="fa-regular fa-circle-xmark"></i>'
+                            }
+                        </p>
+                    `
+
+                    container.appendChild(todoDiv);
+                });
+            })
+    </script>
+</body>
+</html>

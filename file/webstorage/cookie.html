@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="">
+        <input type="text" id="name">
+        <input type="text" id="rollNo">
+        <button id="btn">Add</button>
+    </form>
+
+
+
+    <script>
+        function setCookie( cname, cvalue, exdays){
+            const d = new Date()
+            d.setTime(d.getTime() + exdays * 24 * 60 * 60 *1000)
+            let expires = "expires=" + d.toUTCString()
+            document.cookie = cname + "=" + cvalue + ";" + expires +";path=/"
+        }
+
+        document.getElementById("btn").addEventListener("click", (e)=>{
+                e.preventDefault();
+                let name1 = document.getElementById("name").value;
+                let rollNo1 = document.getElementById("rollNo").value;
+                setCookie("student" ,JSON.stringify({ name : name1, rollNo : rollNo1 }), 7)
+            });
+    </script>
+</body>
+</html>

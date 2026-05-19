@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="card">
+      <div class="card-header">
+        <div class="monogram">SU</div>
+        <h1>Welcome back</h1>
+        <p class="subtitle">Sign in to continue</p>
+      </div>
+
+      <div class="color-row">
+        <label for="colorName">Accent colour</label>
+        <input type="color" id="colorName" value="#c9a84c" title="Pick background accent" />
+      </div>
+
+
+      <div class="field">
+        <label for="text">Email</label>
+        <input type="text" id="email" placeholder="abc@gmail.com" autocomplete="email" />
+        <span id="pop"></span>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password" />
+        <div class="strength-wrap">
+          <div class="strength-bar">
+          </div>
+          <div class="strength-label" id="strengthLabel"></div>
+        </div>
+      </div>
+
+      <button class="btn" id="clicker" type="submit">Submit</button>
+      <span class="display" id="display"></span>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <form action="">
+      <input type="text" id="name" />
+      <input type="text" id="rollNo" />
+      <button id="btn">Add</button>
+    </form>
+
+    <script>
+      document.getElementById("btn").addEventListener("click", (e) => {
+        e.preventDefault();
+        let name1 = document.getElementById("name").value;
+        let rolNo2 = document.getElementById("rollNo").value;
+        sessionStorage.setItem(
+          "data",
+          JSON.stringify({ name: name1, rollNo: rolNo2 }),
+        );
+      });
+    </script>
+  </body>
+</html>
